@@ -39,6 +39,29 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class TravelRequest(BaseModel):
+    passengers: int
+    budget: int
+    days: int
+    travel_mode: str
+    city: str
+    state: str
+
+class AccommodationDetails(BaseModel):
+    budget: str
+    mid: str
+    luxury: str
+
+class TravelPlanResponse(BaseModel):
+    destination: str
+    reason: str
+    dishes: List[str]
+    accommodation: AccommodationDetails
+    language: str
+    attractions: List[str]
+    bestTime: str
+    estimatedCost: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
