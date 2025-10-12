@@ -73,6 +73,17 @@ const TravelPlanner = () => {
         {/* Form */}
         <TravelForm onGenerate={handleGenerate} loading={loading} />
 
+        {/* Error State */}
+        {error && (
+          <div className="w-full max-w-3xl mx-auto p-6 bg-red-50 border-2 border-red-200 rounded-lg flex items-start gap-4">
+            <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
+            <div>
+              <h3 className="text-lg font-semibold text-red-900 mb-1">Error</h3>
+              <p className="text-red-700">{error}</p>
+            </div>
+          </div>
+        )}
+
         {/* Loading State */}
         {loading && (
           <div className="flex flex-col items-center justify-center py-16 space-y-4">
