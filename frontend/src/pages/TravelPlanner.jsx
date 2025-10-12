@@ -1,22 +1,42 @@
 import React, { useState } from 'react';
 import TravelForm from '../components/TravelForm';
 import TravelResults from '../components/TravelResults';
-import { mockTravelPlan } from '../mock/mock';
-import { Plane, Sparkles } from 'lucide-react';
+import { Plane, Sparkles, AlertCircle } from 'lucide-react';
+import axios from 'axios';
+import { toast } from '../hooks/use-toast';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const TravelPlanner = () => {
   const [travelPlan, setTravelPlan] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const handleGenerate = async (formData) => {
     setLoading(true);
     setTravelPlan(null);
+    setError(null);
 
-    // Simulate API call with mock data
-    setTimeout(() => {
-      setTravelPlan(mockTravelPlan);
+    try {
+      // Convert travel_mode to snake_case for backend
+      const requestData = {
+        passengers: parseInt(formData.passengers),
+        budget: parseInt(formData.budget),
+        days: parseInt(formData.days),
+        travel_mode: formData.travelMode,
+        city: formData.city,
+        state: formData.state,
+      };
+
+      const response = await axios.post(`${API}/travel/generate`, requestData);
+      setTravelPlan(response.data);
+    } catch (err) {
+      console.error('Error generating travel plan:', err);
+      setError(err.response?.data?.detail || 'Failed to generate travel plan. Please try again.');
+    } finally {
       setLoading(false);
-    }, 2000);
+    }
   };
 
   return (
